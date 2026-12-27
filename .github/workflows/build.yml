@@ -19,4 +19,5 @@ jobs:
           rm -rf mdk/src/main/java mdk/src/test
           mkdir -p mdk/src/main/java/com/example/dupemod
           cp "$SRC" mdk/src/main/java/com/example/dupemod/
-          sed -i 's/^mod_id=.*/mod_id=dupemod/; s/^mod_group_id=.*/mod_group_id=com.
+                    sed -i s/^mod_id=.*/mod_id=dupemod/ mdk/gradle.properties
+          sed -i s/^mod_group_id=.*/mod_group_id=com.example.dupemod/ mdk/gradle.properties
