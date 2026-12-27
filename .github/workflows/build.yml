@@ -9,8 +9,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: bash gradlew build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dupemod
-          path: build/libs/*.jar
+      - name: Download MDK
+        run: |
+          V=$(curl -fsSL https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json | jq -r '.promos["1.21.11-recommended"] // .promos["1.21.11-latest"]')
+          F=1.21.11-$V
+          curl -fsSLo mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/$F/forge-$F-mdk.zip
+          unzip -q mdk.zip -d mdk
+          SRC=$(find . -name DupeMod.java -not -path './mdk/*' | head -n 1)
+          rm -rf mdk/src/main/java mdk/src/test
+          mkdir -p mdk/src/main/java/com/example/dupemod
+          cp "$SRC" mdk/src/main/java/com/example/dupemod/
+          sed -i 's/^mod_id=.*/mod_id=dupemod/; s/^mod_group_id=.*/mod_group_id=com.
